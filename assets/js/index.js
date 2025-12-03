@@ -27,8 +27,6 @@ document.addEventListener('DOMContentLoaded', function(){
             this.classRoom = [];
         }
 
-        
-
         addStudent(e){
             e.preventDefault();
             const name = document.querySelector("#name").value;
@@ -48,7 +46,6 @@ document.addEventListener('DOMContentLoaded', function(){
             tbody.innerHTML = '';
             
             this.classRoom.forEach((student, idx)=>{
-                console.log(tbody);
                 tbody.innerHTML += `
                     <tr>
                         <td>${idx+1}</td>
@@ -57,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function(){
                         <td>${student.grid}</td>
                         <td>${student.course}</td>
                         <td>
-                            <button class="deleteBtn btn btn-danger" data-id=${idx} type="button">Delete</button>
+                            <button class="deleteBtn btn btn-danger" data-id=${idx} data-grid=${student.grid} type="button">Delete</button>
                         </td>
                     </tr>
                 `
@@ -65,12 +62,21 @@ document.addEventListener('DOMContentLoaded', function(){
 
             document.querySelector("#total").textContent = this.classRoom.length;
         }
+
+        deleteStudent(idx){
+            this.classRoom.splice(idx, 1);
+            this.renderStudents();
+        }
     }
 
    
    const manager = new StudentManager();
 
-   addBtn.addEventListener("click", (e)=>{
+   document.addEventListener('click', (e)=>{
+    if (e.target.classList.contains("deleteBtn")){
+        manager.deleteStudent(e.target.dataset.id);
+    } else if (e.target.id == "add"){
         manager.addStudent(e);
+    }
    })
 })
