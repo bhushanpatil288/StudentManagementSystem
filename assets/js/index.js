@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function(){
         2 : "UI/UX",
         3 : "AI/ML"
     }
-    tbody = document.querySelector("#tbody");
+    const tbody = document.querySelector("#tbody");
 
     class Student{
         constructor(name, email, grid, course){
@@ -24,50 +24,53 @@ document.addEventListener('DOMContentLoaded', function(){
 
     class StudentManager{
         constructor(){
-            this.classRoom = [
-                {
-                    name: "Alice Johnson",
-                    email: "alice.johnson@example.com",
-                    grid: "1234",
-                    course: "FSD"
-                },
-                {
-                    name: "Brian Smith",
-                    email: "brian.smith@example.com",
-                    grid: "5678",
-                    course: "AI/ML"
-                },
-                {
-                    name: "Catherine Lee",
-                    email: "catherine.lee@example.com",
-                    grid: "9101",
-                    course: "UI/UX"
-                },
-                {
-                    name: "David Morales",
-                    email: "david.morales@example.com",
-                    grid: "1122",
-                    course: "FSD"
-                },
-                {
-                    name: "Emily Turner",
-                    email: "emily.turner@example.com",
-                    grid: "3344",
-                    course: "AI/ML"
-                },
-                {
-                    name: "Franklin Cooper",
-                    email: "franklin.cooper@example.com",
-                    grid: "5566",
-                    course: "UI/UX"
-                },
-                {
-                    name: "Grace Walker",
-                    email: "grace.walker@example.com",
-                    grid: "7788",
-                    course: "FSD"
-                }
-            ];
+            this.getFromLocalStorage();
+            if (this.classRoom == null){
+                this.classRoom = [
+                    {
+                        name: "Alice Johnson",
+                        email: "alice.johnson@example.com",
+                        grid: "1234",
+                        course: "FSD"
+                    },
+                    {
+                        name: "Brian Smith",
+                        email: "brian.smith@example.com",
+                        grid: "5678",
+                        course: "AI/ML"
+                    },
+                    {
+                        name: "Catherine Lee",
+                        email: "catherine.lee@example.com",
+                        grid: "9101",
+                        course: "UI/UX"
+                    },
+                    {
+                        name: "David Morales",
+                        email: "david.morales@example.com",
+                        grid: "1122",
+                        course: "FSD"
+                    },
+                    {
+                        name: "Emily Turner",
+                        email: "emily.turner@example.com",
+                        grid: "3344",
+                        course: "AI/ML"
+                    },
+                    {
+                        name: "Franklin Cooper",
+                        email: "franklin.cooper@example.com",
+                        grid: "5566",
+                        course: "UI/UX"
+                    },
+                    {
+                        name: "Grace Walker",
+                        email: "grace.walker@example.com",
+                        grid: "7788",
+                        course: "FSD"
+                    }
+                ];
+            }
         }
 
         addStudent(e){
@@ -128,11 +131,19 @@ document.addEventListener('DOMContentLoaded', function(){
             })
 
             document.querySelector("#total").textContent = this.classRoom.length;
+            this.saveToLocalStorage();
         }
 
         deleteStudent(idx){
             this.classRoom.splice(idx, 1);
             this.renderStudents();
+        }
+
+        saveToLocalStorage(){
+            localStorage.setItem("classroom", JSON.stringify(this.classRoom));
+        }
+        getFromLocalStorage(){
+            this.classRoom = JSON.parse(localStorage.getItem("classroom"));
         }
     }
 
@@ -141,12 +152,25 @@ document.addEventListener('DOMContentLoaded', function(){
     
    // this will render students at least once just in case I have data already available.    
    manager.renderStudents();
+   checkEmpty();
 
    document.addEventListener('click', (e)=>{
     if (e.target.classList.contains("deleteBtn")){
         manager.deleteStudent(e.target.dataset.id);
+        checkEmpty();
     } else if (e.target.id == "add"){
         manager.addStudent(e);
+        checkEmpty();
     }
    })
+
+   function checkEmpty(){
+    if(document.querySelector("#total").innerText === '0'){
+        console.log("test");
+        document.querySelector(".emptyMsg").classList.remove("hidden");
+    } else {
+        console.log(document.querySelector("#total").innerText);
+        document.querySelector(".emptyMsg").classList.add("hidden");
+    }
+   }
 })
