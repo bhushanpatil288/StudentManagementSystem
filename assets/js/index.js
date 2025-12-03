@@ -27,48 +27,6 @@ document.addEventListener('DOMContentLoaded', function(){
             this.getFromLocalStorage();
             if (this.classRoom == null){
                 this.classRoom = [
-                    {
-                        name: "Alice Johnson",
-                        email: "alice.johnson@example.com",
-                        grid: "1234",
-                        course: "FSD"
-                    },
-                    {
-                        name: "Brian Smith",
-                        email: "brian.smith@example.com",
-                        grid: "5678",
-                        course: "AI/ML"
-                    },
-                    {
-                        name: "Catherine Lee",
-                        email: "catherine.lee@example.com",
-                        grid: "9101",
-                        course: "UI/UX"
-                    },
-                    {
-                        name: "David Morales",
-                        email: "david.morales@example.com",
-                        grid: "1122",
-                        course: "FSD"
-                    },
-                    {
-                        name: "Emily Turner",
-                        email: "emily.turner@example.com",
-                        grid: "3344",
-                        course: "AI/ML"
-                    },
-                    {
-                        name: "Franklin Cooper",
-                        email: "franklin.cooper@example.com",
-                        grid: "5566",
-                        course: "UI/UX"
-                    },
-                    {
-                        name: "Grace Walker",
-                        email: "grace.walker@example.com",
-                        grid: "7788",
-                        course: "FSD"
-                    }
                 ];
             }
         }
