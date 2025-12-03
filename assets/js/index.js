@@ -24,21 +24,88 @@ document.addEventListener('DOMContentLoaded', function(){
 
     class StudentManager{
         constructor(){
-            this.classRoom = [];
+            this.classRoom = [
+                {
+                    name: "Alice Johnson",
+                    email: "alice.johnson@example.com",
+                    grid: "1234",
+                    course: "FSD"
+                },
+                {
+                    name: "Brian Smith",
+                    email: "brian.smith@example.com",
+                    grid: "5678",
+                    course: "AI/ML"
+                },
+                {
+                    name: "Catherine Lee",
+                    email: "catherine.lee@example.com",
+                    grid: "9101",
+                    course: "UI/UX"
+                },
+                {
+                    name: "David Morales",
+                    email: "david.morales@example.com",
+                    grid: "1122",
+                    course: "FSD"
+                },
+                {
+                    name: "Emily Turner",
+                    email: "emily.turner@example.com",
+                    grid: "3344",
+                    course: "AI/ML"
+                },
+                {
+                    name: "Franklin Cooper",
+                    email: "franklin.cooper@example.com",
+                    grid: "5566",
+                    course: "UI/UX"
+                },
+                {
+                    name: "Grace Walker",
+                    email: "grace.walker@example.com",
+                    grid: "7788",
+                    course: "FSD"
+                }
+            ];
         }
 
         addStudent(e){
             e.preventDefault();
+            let updating = false;
+
             const name = document.querySelector("#name").value;
             const email = document.querySelector("#email").value;
             const grid = document.querySelector("#grid").value;
             const course = courses[document.querySelector("#course").value];
 
-            const student = new Student(name, email, grid, course);
-            
-            this.classRoom.push(student);
+            this.classRoom.forEach((student, idx)=>{
+                if(student.grid == grid){
+                    this.updateStudent(idx);
+                    updating = true;
+                    return;
+                }
+            })
+            if(!updating){
+                const student = new Student(name, email, grid, course);
+                
+                this.classRoom.push(student);
+                
+                this.renderStudents();
+            }
+        }
 
+        updateStudent(idx){
+            const name = document.querySelector("#name").value;
+            const email = document.querySelector("#email").value;
+            const grid = document.querySelector("#grid").value;
+            const course = courses[document.querySelector("#course").value];   
+
+            const student = new Student(name, email, grid, course);
+
+            this.classRoom[idx] = student;
             this.renderStudents();
+
         }
 
         renderStudents(){
@@ -71,6 +138,9 @@ document.addEventListener('DOMContentLoaded', function(){
 
    
    const manager = new StudentManager();
+    
+   // this will render students at least once just in case I have data already available.    
+   manager.renderStudents();
 
    document.addEventListener('click', (e)=>{
     if (e.target.classList.contains("deleteBtn")){
