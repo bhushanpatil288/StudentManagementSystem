@@ -82,11 +82,44 @@ document.addEventListener('DOMContentLoaded', function(){
             const grid = document.querySelector("#grid").value;
             const course = courses[document.querySelector("#course").value];
 
-            this.classRoom.forEach((student, idx)=>{
+            // validations
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            if(name.trim() === ''){
+                Swal.fire({
+                    title: "Please enter a valid name!",
+                    icon: "error",
+                });
+                return;
+            }
+            if(!emailRegex.test(email)){
+                Swal.fire({
+                    title: "Please enter a valid email!",
+                    icon: "error",
+                });
+                return;
+            }
+            if (grid < 1000){
+                Swal.fire({
+                    title: "Gr.Id must be at least 1000!",
+                    icon: "error",
+                });
+                return;
+            }
+            if (course == undefined){
+                Swal.fire({
+                    title: "Please choose a course!",
+                    icon: "error",
+                });
+                return;
+            }
+
+            // updating if grid exists
+            this.classRoom.some((student, idx)=>{
                 if(student.grid == grid){
-                    this.updateStudent(idx);
+                    this.updateStudent(idx, student.grid);
                     updating = true;
-                    return;
+                    return true;
                 }
             })
             if(!updating){
@@ -95,24 +128,57 @@ document.addEventListener('DOMContentLoaded', function(){
                 this.classRoom.push(student);
                 
                 this.renderStudents();
+
+                Swal.fire({
+                    title: "New student added!",
+                    icon: "success",
+                });
+
+                this.reset();
             }
         }
 
-        updateStudent(idx){
-            const name = document.querySelector("#name").value;
-            const email = document.querySelector("#email").value;
-            const grid = document.querySelector("#grid").value;
-            const course = courses[document.querySelector("#course").value];   
+        updateStudent(idx, grid){
 
-            const student = new Student(name, email, grid, course);
+            Swal.fire({
+                title: "Are you sure?",
+                text: `This will update Student data with Gr.ID: ${grid}`,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Yes, update it!"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const name = document.querySelector("#name").value;
+                    const email = document.querySelector("#email").value;
+                    const grid = document.querySelector("#grid").value;
+                    const course = courses[document.querySelector("#course").value];   
+                    
+                    const student = new Student(name, email, grid, course);
+                    
+                    this.classRoom[idx] = student;
+                    this.renderStudents();
+                    Swal.fire({
+                        title: `Updated Gr.Id ${grid}!`,
+                        text: "Student data is updated.",
+                        icon: "success"
+                    });
+                    this.reset();
+                }
+            });
 
-            this.classRoom[idx] = student;
-            this.renderStudents();
 
         }
 
+        reset(){
+            document.querySelector("#name").value = '';
+            document.querySelector("#email").value = '';
+            document.querySelector("#grid").value = '';
+            document.querySelector("#course").value = '';
+        }
+
         renderStudents(){
-            let tbody = document.querySelector("#tbody");
             tbody.innerHTML = '';
             
             this.classRoom.forEach((student, idx)=>{
@@ -135,15 +201,35 @@ document.addEventListener('DOMContentLoaded', function(){
         }
 
         deleteStudent(idx){
-            this.classRoom.splice(idx, 1);
-            this.renderStudents();
+              Swal.fire({
+                title: "Are you sure?",
+                text: `This will delete Student (${this.classRoom[idx].name}'s) data`,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Yes, delete it!"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        this.classRoom.splice(idx, 1);
+                        this.renderStudents();
+                        Swal.fire({
+                            title: `Student entry has been removed`,
+                            icon: "success"
+                        });
+                    }
+                });
         }
 
         saveToLocalStorage(){
             localStorage.setItem("classroom", JSON.stringify(this.classRoom));
         }
         getFromLocalStorage(){
-            this.classRoom = JSON.parse(localStorage.getItem("classroom"));
+            try{
+                this.classRoom = JSON.parse(localStorage.getItem("classroom"));
+            } catch {
+                this.classRoom = [];
+            }
         }
     }
 
@@ -166,10 +252,8 @@ document.addEventListener('DOMContentLoaded', function(){
 
    function checkEmpty(){
     if(document.querySelector("#total").innerText === '0'){
-        console.log("test");
         document.querySelector(".emptyMsg").classList.remove("hidden");
     } else {
-        console.log(document.querySelector("#total").innerText);
         document.querySelector(".emptyMsg").classList.add("hidden");
     }
    }
