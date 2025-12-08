@@ -19,3 +19,20 @@
 .hidden{
     display: none;
 }
+
+
+.capsule{
+    padding: 2px 5px;
+    border-radius: 8px;
+    color: white;
+    background-color: #2CA647;
+}
+
+.capsule.capsule-fsd{
+    background-color: #2F7AFE;
+}
+
+.capsule.capsule-ai{
+    background-color: #FABA0B;
+    color: black;
+}

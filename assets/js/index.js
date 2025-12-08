@@ -142,13 +142,19 @@ document.addEventListener('DOMContentLoaded', function(){
             this.classRoom.forEach((student, idx)=>{
                 tbody.innerHTML += `
                     <tr>
-                        <td>${idx+1}</td>
+                        <td><b>${idx+1}</b></td>
+                        <td><b>#${student.grid}</b></td>
                         <td>${student.name}</td>
                         <td>${student.email}</td>
-                        <td>${student.grid}</td>
-                        <td>${student.course}</td>
                         <td>
-                            <button class="deleteBtn btn btn-danger" data-id=${idx} data-grid=${student.grid} type="button">Delete</button>
+                            <div class="d-flex justify-content-center align-items-center w-100 h-100" >
+                                <span class="capsule capsule-${(student.course).toLowerCase() === 'ai/ml' ? 'ai' : (student.course).toLowerCase() === 'fsd' ? 'fsd' : 'ui'}">${student.course}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="deleteBtn btn btn-danger" data-id=${idx} data-grid=${student.grid} type="button">
+                                <i class="ri-delete-bin-6-line"></i>
+                            </button>
                         </td>
                     </tr>
                 `
