@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function(){
                 });
                 return;
             }
-            if (course == undefined){
+            if (!course){
                 Swal.fire({
                     title: "Please choose a course!",
                     icon: "error",
@@ -94,6 +94,17 @@ document.addEventListener('DOMContentLoaded', function(){
 
                 this.reset();
             }
+        }
+
+        editStudent(idx){
+            document.querySelector("#name").value = this.classRoom[idx].name;
+            document.querySelector("#email").value = this.classRoom[idx].email;
+            document.querySelector("#grid").value = this.classRoom[idx].grid;
+
+            const courseName = this.classRoom[idx].course;
+            const courseId = Object.keys(courses).find(key => courses[key] === courseName);
+
+            document.querySelector("#course").value = courseId;
         }
 
         updateStudent(idx, grid){
@@ -152,9 +163,14 @@ document.addEventListener('DOMContentLoaded', function(){
                             </div>
                         </td>
                         <td>
-                            <button class="deleteBtn btn btn-danger" data-id=${idx} data-grid=${student.grid} type="button">
-                                <i class="ri-delete-bin-6-line"></i>
-                            </button>
+                            <div class="d-flex gap-1 flex-wrap">
+                                <button class="deleteBtn btn btn-danger" data-id=${idx} data-grid=${student.grid} type="button">
+                                    <i class="ri-delete-bin-6-line"></i>
+                                </button>
+                                <button class="editBtn btn btn-primary" data-id=${idx} data-grid=${student.grid} type="button">
+                                    <i class="ri-edit-2-line"></i>
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `
@@ -205,14 +221,23 @@ document.addEventListener('DOMContentLoaded', function(){
    manager.renderStudents();
    checkEmpty();
 
-   document.addEventListener('click', (e)=>{
-    if (e.target.classList.contains("deleteBtn")){
-        manager.deleteStudent(e.target.dataset.id);
-    } else if (e.target.id == "add"){
-        manager.addStudent(e);
-        checkEmpty();
-    }
-   })
+
+    document.addEventListener("click", (e) => {
+
+        // Needed to do this because on clicking icon even was not firing up
+        const deleteBtn = e.target.closest(".deleteBtn");
+        const editBtn   = e.target.closest(".editBtn");
+
+        if (deleteBtn) {
+            manager.deleteStudent(deleteBtn.dataset.id);
+        } else if (e.target.id === "add") {
+            manager.addStudent(e);
+            checkEmpty();
+        } else if (editBtn) {
+            manager.editStudent(editBtn.dataset.id);
+        }
+    });
+
 
    function checkEmpty(){
     if(document.querySelector("#total").innerText === '0'){
