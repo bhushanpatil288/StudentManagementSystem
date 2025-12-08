@@ -175,6 +175,7 @@ document.addEventListener('DOMContentLoaded', function(){
                             title: `Student entry has been removed`,
                             icon: "success"
                         });
+                        checkEmpty();
                     }
                 });
         }
@@ -201,7 +202,6 @@ document.addEventListener('DOMContentLoaded', function(){
    document.addEventListener('click', (e)=>{
     if (e.target.classList.contains("deleteBtn")){
         manager.deleteStudent(e.target.dataset.id);
-        checkEmpty();
     } else if (e.target.id == "add"){
         manager.addStudent(e);
         checkEmpty();
